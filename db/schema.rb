@@ -61,9 +61,6 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_26_091426) do
     t.index ["blob_id", "variation_digest"], name: "index_active_storage_variant_records_uniqueness", unique: true
   end
 
-  create_table "data_migrations", primary_key: "version", id: :string, force: :cascade do |t|
-  end
-
   create_table "decidim_accountability_milestones", id: :serial, force: :cascade do |t|
     t.date "entry_date"
     t.jsonb "description"
