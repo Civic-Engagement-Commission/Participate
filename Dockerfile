@@ -1,4 +1,4 @@
-FROM ruby:3.4.12 AS builder
+FROM ruby:3.4.13 AS builder
 
 ENV RAILS_ENV=production \
     NODE_ENV=production
@@ -68,7 +68,7 @@ RUN bundle clean --force && \
 
 ################################################################################
 
-FROM ruby:3.4.12-slim
+FROM ruby:3.4.13-slim
 
 ENV RAILS_ENV=production \
     NODE_ENV=production \
