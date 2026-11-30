@@ -19,6 +19,8 @@ RUN apt-get update && \
       build-essential \
       libpq-dev \
       postgresql-client \
+      libicu76 \
+      libvips libvips-tools \
       p7zip && \
     rm -rf /var/lib/apt/lists/*
 
