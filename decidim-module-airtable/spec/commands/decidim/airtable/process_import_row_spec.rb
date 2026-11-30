@@ -361,11 +361,11 @@ describe Decidim::Airtable::ProcessImportRow do
     expect do
       outcome, result = process_row(unsupported_record)
       expect(outcome).to eq(:invalid)
-      expect(result[:error]).to match(/Unsupported configured mapping/)
+      expect(result[:error]).to include("Unsupported configured mapping")
     end.not_to change(Decidim::Proposals::Proposal, :count)
 
     tracking = Decidim::Airtable::ImportRecord.find_by!(import_configuration:, airtable_record_id: "rec001")
     expect(tracking.status).to eq("failed")
-    expect(tracking.last_error).to match(/unsupported_target/)
+    expect(tracking.last_error).to include("unsupported_target")
   end
 end
