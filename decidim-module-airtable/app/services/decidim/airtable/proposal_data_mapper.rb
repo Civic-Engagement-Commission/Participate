@@ -93,7 +93,7 @@ module Decidim
       end
 
       def parse_date_time(value, mapped_value, airtable_field_id)
-        return value.in_time_zone unless value.is_a?(String)
+        return value&.in_time_zone unless value.is_a?(String)
 
         parsed_parts = Date._parse(value.to_s, false)
         date_parts = [:year, :mon, :mday, :yday, :cwyear, :cweek]

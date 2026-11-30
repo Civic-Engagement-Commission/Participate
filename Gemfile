@@ -32,6 +32,8 @@ gem "dotenv-rails", "~> 2.7"
 gem "omniauth-rails_csrf_protection"
 gem "omniauth-saml"
 gem "rails_semantic_logger"
+gem "sidekiq"
+gem "sidekiq-cron"
 
 group :development, :test do
   gem "byebug", "~> 11.0", platform: :mri
@@ -50,9 +52,4 @@ group :development do
   gem "rack-mini-profiler", require: false
   gem "stackprof"
   gem "web-console"
-end
-
-group :production do
-  gem "sidekiq"
-  gem "sidekiq-cron"
 end
