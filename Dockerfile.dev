@@ -27,6 +27,7 @@ COPY ./package.json /decidim/package.json
 COPY ./packages /decidim/packages
 COPY ./Gemfile /decidim/Gemfile
 COPY ./Gemfile.lock /decidim/Gemfile.lock
+COPY decidim-module-airtable ./decidim-module-airtable
 
 RUN gem install bundler:$(grep -A 1 'BUNDLED WITH' Gemfile.lock | tail -n 1 | xargs) && \
     bundle install -j4 --retry 3 && \
