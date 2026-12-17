@@ -75,3 +75,4 @@ minio_data
 .rspec-failures
 
 app/views/static/api/docs/
+Materials
